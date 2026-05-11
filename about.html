@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — PhishGuard AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080c10;--surface:#0d1117;--card:#111820;--border:rgba(0,255,180,.12);--accent:#00ffb4;--accent2:#0af;--danger:#ff4545;--warn:#ffb444;--safe:#00ffb4;--text:#e4eaf0;--muted:#4a5a6a;--fd:'Syne',sans-serif;--fm:'Space Mono',monospace;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:var(--fd);min-height:100vh;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,255,180,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,180,.025) 1px,transparent 1px);background-size:44px 44px;}
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;background:rgba(8,12,16,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+    .logo{display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:800;letter-spacing:.08em;color:var(--accent);text-decoration:none;}
+    .logo-shield{width:30px;height:30px;border:2px solid var(--accent);border-radius:6px 6px 13px 13px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .nav-links{display:flex;gap:2px;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.05em;padding:6px 14px;border-radius:6px;transition:all .2s;font-family:var(--fm);}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(0,255,180,.07);}
+
+    .container{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:50px 20px;}
+    h2{font-size:1.6rem;font-weight:800;margin-bottom:8px;letter-spacing:-.01em;}
+    h2 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+    .sub{color:var(--muted);font-size:.9rem;margin-bottom:36px;line-height:1.6;}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden;}
+    .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+    .card-full{grid-column:1/-1;}
+    .card h3{font-size:.88rem;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:10px;font-family:var(--fm);}
+    .card p{font-size:.85rem;color:var(--muted);line-height:1.75;}
+    .card p strong{color:var(--text);}
+
+    /* How it works steps */
+    .steps{display:flex;flex-direction:column;gap:14px;}
+    .step{display:flex;align-items:flex-start;gap:14px;}
+    .step-num{width:28px;height:28px;border-radius:8px;background:rgba(0,255,180,.1);border:1px solid rgba(0,255,180,.2);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.75rem;color:var(--accent);flex-shrink:0;margin-top:1px;}
+    .step-text{font-size:.85rem;color:var(--muted);line-height:1.7;}
+    .step-text strong{color:var(--text);}
+
+    /* Categories */
+    .cats{display:flex;flex-direction:column;gap:10px;}
+    .cat{display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--surface);border-radius:9px;border:1px solid var(--border);}
+    .cat-badge{padding:3px 10px;border-radius:99px;font-family:var(--fm);font-size:.72rem;font-weight:700;border:1px solid;white-space:nowrap;flex-shrink:0;}
+    .c-safe{color:var(--safe);border-color:rgba(0,255,180,.3);background:rgba(0,255,180,.07);}
+    .c-sus{color:var(--warn);border-color:rgba(255,180,68,.3);background:rgba(255,180,68,.07);}
+    .c-phi{color:var(--danger);border-color:rgba(255,69,69,.3);background:rgba(255,69,69,.07);}
+    .cat p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+    /* Tech stack */
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+    .tag{font-family:var(--fm);font-size:.72rem;padding:5px 12px;border-radius:7px;background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+
+    .cta{margin-top:32px;text-align:center;}
+    .cta a{display:inline-block;padding:13px 32px;background:var(--accent);color:#000;border-radius:10px;font-weight:800;font-size:.9rem;letter-spacing:.06em;text-decoration:none;transition:all .2s;}
+    .cta a:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,255,180,.22);}
+
+    footer{position:relative;z-index:1;text-align:center;padding:28px 20px;font-family:var(--fm);font-size:.7rem;color:var(--muted);border-top:1px solid var(--border);}
+    footer a{color:var(--accent);text-decoration:none;}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo"><div class="logo-shield">🛡</div>PHISHGUARD</a>
+  <div class="nav-links">
+    <a href="/">/ home</a>
+    <a href="/history">/ history</a>
+    <a href="/about" class="active">/ about</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2>About <em>PhishGuard AI</em></h2>
+  <p class="sub">A real-time phishing detection tool powered by Claude AI — built to protect you from malicious URLs and messages.</p>
+
+  <div class="grid">
+    <div class="card card-full">
+      <h3>HOW IT WORKS</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-text"><strong>You paste</strong> a URL or suspicious message into the scanner.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-text"><strong>Claude AI</strong> analyzes the text — checking domain patterns, urgency language, deceptive tactics, and context.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-text"><strong>You get a result</strong> — Safe, Suspicious, or Phishing — with a confidence score and full explanation.</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-text"><strong>Scan is saved</strong> to your history automatically for future reference.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>DETECTION CATEGORIES</h3>
+      <div class="cats">
+        <div class="cat"><span class="cat-badge c-safe">✓ Safe</span><p>Legitimate content, no red flags detected.</p></div>
+        <div class="cat"><span class="cat-badge c-sus">⚠ Suspicious</span><p>Some warning signs — manual review recommended.</p></div>
+        <div class="cat"><span class="cat-badge c-phi">✕ Phishing</span><p>Clear phishing attempt. Do NOT click or enter credentials.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>TECH STACK</h3>
+      <p style="margin-bottom:12px;">Built with modern tools for fast, accurate detection.</p>
+      <div class="tags">
+        <span class="tag">Python 3</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Claude API</span>
+        <span class="tag">Anthropic SDK</span>
+        <span class="tag">Jinja2</span>
+        <span class="tag">CSV History</span>
+        <span class="tag">Syne Font</span>
+        <span class="tag">Space Mono</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta"><a href="/">← Start Scanning</a></div>
+</div>
+
+<footer>PHISHGUARD AI — <a href="/">Home</a> &nbsp;|&nbsp; Built with Flask + <a href="https://anthropic.com">Claude API</a></footer>
+</body>
+</html>

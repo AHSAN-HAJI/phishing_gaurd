@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhishGuard AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #080c10;
+      --surface: #0d1117;
+      --card:    #111820;
+      --border:  rgba(0,255,180,0.12);
+      --accent:  #00ffb4;
+      --accent2: #0af;
+      --danger:  #ff4545;
+      --warn:    #ffb444;
+      --safe:    #00ffb4;
+      --text:    #e4eaf0;
+      --muted:   #4a5a6a;
+      --fd:      'Syne', sans-serif;
+      --fm:      'Space Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--fd); min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(0,255,180,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,180,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 60px;
+      background: rgba(8,12,16,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); text-decoration: none; }
+    .logo-shield { width: 30px; height: 30px; border: 2px solid var(--accent); border-radius: 6px 6px 13px 13px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .nav-links { display: flex; gap: 2px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .78rem; letter-spacing: .05em; padding: 6px 14px; border-radius: 6px; transition: all .2s; font-family: var(--fm); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); background: rgba(0,255,180,.07); }
+
+    /* HERO */
+    .hero { position: relative; z-index: 1; text-align: center; padding: 72px 20px 44px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--fm); font-size: .7rem; letter-spacing: .12em; color: var(--accent); background: rgba(0,255,180,.07); border: 1px solid rgba(0,255,180,.2); padding: 5px 16px; border-radius: 99px; margin-bottom: 26px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);} }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 16px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero p { color: var(--muted); font-size: .95rem; max-width: 460px; margin: 0 auto; line-height: 1.75; }
+
+    /* CARD */
+    .wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto 40px; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+
+    /* TABS */
+    .tabs { display: flex; gap: 5px; margin-bottom: 20px; background: var(--surface); border-radius: 10px; padding: 4px; }
+    .tab { flex: 1; padding: 8px; border: none; background: transparent; color: var(--muted); font-family: var(--fm); font-size: .75rem; letter-spacing: .05em; border-radius: 7px; cursor: pointer; transition: all .2s; }
+    .tab.active { background: rgba(0,255,180,.1); color: var(--accent); border: 1px solid rgba(0,255,180,.22); }
+    .tab:hover:not(.active) { color: var(--text); }
+
+    /* TEXTAREA */
+    .inp-wrap { position: relative; }
+    textarea { width: 100%; min-height: 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: var(--fm); font-size: .83rem; padding: 14px 16px; resize: vertical; outline: none; transition: border .2s; line-height: 1.65; }
+    textarea:focus { border-color: rgba(0,255,180,.38); }
+    textarea::placeholder { color: var(--muted); }
+    .cc { position: absolute; bottom: 10px; right: 12px; font-family: var(--fm); font-size: .68rem; color: var(--muted); }
+
+    /* BUTTON */
+    .btn { margin-top: 13px; width: 100%; padding: 14px; background: var(--accent); color: #000; border: none; border-radius: 10px; font-family: var(--fd); font-size: .92rem; font-weight: 800; letter-spacing: .07em; cursor: pointer; transition: all .2s; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,255,180,.22); }
+    .btn:active { transform: none; }
+    .btn:disabled { background: #1e2a35; color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+    .scanning { display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .sb { width: 3px; height: 14px; background: var(--muted); border-radius: 2px; animation: sb .6s ease-in-out infinite alternate; }
+    .sb:nth-child(2){animation-delay:.1s} .sb:nth-child(3){animation-delay:.2s} .sb:nth-child(4){animation-delay:.3s}
+    @keyframes sb { from{transform:scaleY(.3);}to{transform:scaleY(1);} }
+
+    /* RESULT */
+    #rbox { display: none; margin-top: 18px; }
+    .rc { border-radius: 12px; padding: 20px; border: 1px solid; animation: up .3s ease; }
+    @keyframes up { from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);} }
+    .rc.safe       { background: rgba(0,255,180,.04);  border-color: rgba(0,255,180,.22); }
+    .rc.suspicious { background: rgba(255,180,68,.04); border-color: rgba(255,180,68,.22); }
+    .rc.phishing   { background: rgba(255,69,69,.06);  border-color: rgba(255,69,69,.28); }
+
+    .rt { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .rl { display: flex; align-items: center; gap: 12px; }
+    .ri { width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .safe .ri       { background: rgba(0,255,180,.1); }
+    .suspicious .ri { background: rgba(255,180,68,.1); }
+    .phishing .ri   { background: rgba(255,69,69,.1); }
+
+    .rn { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; }
+    .safe .rn       { color: var(--safe); }
+    .suspicious .rn { color: var(--warn); }
+    .phishing .rn   { color: var(--danger); }
+    .rm { font-size: .78rem; color: var(--muted); margin-top: 2px; font-family: var(--fm); }
+
+    .cb { font-family: var(--fm); font-size: .76rem; padding: 4px 11px; border-radius: 99px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
+    .safe .cb       { color: var(--safe);   border-color: rgba(0,255,180,.3);  background: rgba(0,255,180,.07); }
+    .suspicious .cb { color: var(--warn);   border-color: rgba(255,180,68,.3); background: rgba(255,180,68,.07); }
+    .phishing .cb   { color: var(--danger); border-color: rgba(255,69,69,.3);  background: rgba(255,69,69,.07); }
+
+    .bw { margin: 2px 0 14px; }
+    .bl { font-size: .7rem; color: var(--muted); font-family: var(--fm); margin-bottom: 5px; letter-spacing: .06em; }
+    .bb { background: var(--surface); border-radius: 99px; height: 5px; overflow: hidden; }
+    .bf { height: 5px; border-radius: 99px; transition: width .9s cubic-bezier(.4,0,.2,1); }
+    .safe .bf       { background: var(--safe); }
+    .suspicious .bf { background: var(--warn); }
+    .phishing .bf   { background: var(--danger); }
+
+    .exp { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.055); border-radius: 8px; padding: 11px 13px; font-size: .8rem; color: var(--muted); line-height: 1.7; font-family: var(--fm); }
+    .exp b { color: var(--text); }
+
+    .err { background: rgba(255,69,69,.06); border: 1px solid rgba(255,69,69,.22); border-radius: 10px; padding: 13px 15px; font-family: var(--fm); font-size: .8rem; color: #ff9090; margin-top: 13px; animation: up .3s ease; }
+
+    /* FEATURES */
+    .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+    .feat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 13px; text-align: center; }
+    .feat-ico { font-size: 1.3rem; margin-bottom: 7px; }
+    .feat-title { font-size: .8rem; font-weight: 700; margin-bottom: 4px; }
+    .feat-desc { font-size: .7rem; color: var(--muted); line-height: 1.5; }
+
+    footer { position: relative; z-index: 1; text-align: center; padding: 28px 20px; font-family: var(--fm); font-size: .7rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"><div class="logo-shield">🛡</div>PHISHGUARD</a>
+  <div class="nav-links">
+    <a href="/" class="active">/ home</a>
+    <a href="/history">/ history</a>
+    <a href="/about">/ about</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag"><div class="dot"></div>POWERED BY CLAUDE AI</div>
+  <h1>Detect <em>Phishing</em><br>Before It Strikes</h1>
+  <p>Paste any URL or suspicious message — AI will analyze it instantly and explain exactly why it's safe or dangerous.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="setMode('url',this)">🔗 URL</button>
+      <button class="tab" onclick="setMode('email',this)">✉️ EMAIL</button>
+      <button class="tab" onclick="setMode('message',this)">💬 MESSAGE</button>
+    </div>
+    <div class="inp-wrap">
+      <textarea id="inp" placeholder="Paste URL here...&#10;e.g. http://secure-verify-login.ru/bank/update"></textarea>
+      <span class="cc" id="cc">0</span>
+    </div>
+    <button class="btn" id="btn" onclick="analyze()">SCAN NOW →</button>
+    <div id="rbox"></div>
+  </div>
+
+  <div class="feats">
+    <div class="feat"><div class="feat-ico">🤖</div><div class="feat-title">Claude AI</div><div class="feat-desc">Real-time analysis with full context understanding</div></div>
+    <div class="feat"><div class="feat-ico">⚡</div><div class="feat-title">Instant Results</div><div class="feat-desc">Detection in seconds with explanation</div></div>
+    <div class="feat"><div class="feat-ico">📋</div><div class="feat-title">Full History</div><div class="feat-desc">Every scan saved automatically</div></div>
+  </div>
+</div>
+
+<footer>PHISHGUARD AI — Built with Flask + <a href="https://anthropic.com" target="_blank">Claude API</a> &nbsp;|&nbsp; <a href="/history">View History</a></footer>
+
+<script>
+let mode = 'url';
+const phMap = { url:'Paste URL here...\ne.g. http://secure-verify-login.ru/bank/update', email:'Paste email content...\ne.g. URGENT: Your account will be suspended!', message:'Paste suspicious message...\ne.g. You have won! Click here to claim your prize.' };
+function setMode(m, btn) { mode = m; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); document.getElementById('inp').placeholder = phMap[m]; }
+document.getElementById('inp').addEventListener('input', function(){ document.getElementById('cc').textContent = this.value.length; });
+document.getElementById('inp').addEventListener('keydown', e => { if(e.ctrlKey && e.key==='Enter') analyze(); });
+
+async function analyze() {
+  const text = document.getElementById('inp').value.trim();
+  if (!text) return;
+  const btn = document.getElementById('btn'), box = document.getElementById('rbox');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="scanning"><div class="sb"></div><div class="sb"></div><div class="sb"></div><div class="sb"></div>&nbsp;SCANNING...</div>';
+  box.style.display = 'none';
+  try {
+    const res = await fetch('/analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({input:text, mode}) });
+    const d = await res.json();
+    if (d.error) { box.innerHTML = `<div class="err">⚠ ${d.error}</div>`; box.style.display='block'; return; }
+    const icons = {Safe:'✅', Suspicious:'⚠️', Phishing:'🚨'};
+    const cls   = {Safe:'safe', Suspicious:'suspicious', Phishing:'phishing'};
+    box.innerHTML = `
+      <div class="rc ${cls[d.result]}">
+        <div class="rt">
+          <div class="rl">
+            <div class="ri">${icons[d.result]||'❓'}</div>
+            <div><div class="rn">${d.result.toUpperCase()}</div><div class="rm">${d.message}</div></div>
+          </div>
+          <div class="cb">${d.confidence}% confidence</div>
+        </div>
+        <div class="bw"><div class="bl">THREAT LEVEL</div><div class="bb"><div class="bf" style="width:0%" id="bf"></div></div></div>
+        ${d.explanation ? `<div class="exp"><b>Analysis:</b> ${d.explanation}</div>` : ''}
+      </div>`;
+    box.style.display = 'block';
+    setTimeout(() => { const b=document.getElementById('bf'); if(b) b.style.width=d.confidence+'%'; }, 50);
+  } catch(e) {
+    box.innerHTML = `<div class="err">⚠ Server se connect nahi hua.</div>`; box.style.display='block';
+  } finally { btn.disabled=false; btn.innerHTML='SCAN NOW →'; }
+}
+</script>
+</body>
+</html>

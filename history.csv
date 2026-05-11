@@ -1,0 +1,67 @@
+ahsanhaji786@gmail.com,Safe,64.0,2026-04-14 23:33:02.764543
+ahsanhaji786@gmail.com,Safe,64.0,2026-04-14 23:34:26.152679
+www.urgentacsset.com,Safe,50.0,2026-04-14 23:34:56.498256
+urgent@gmail.com,Safe,50.0,2026-04-14 23:35:14.782319
+urgent@gmail.com,Safe,50.0,2026-04-14 23:35:16.516493
+http://login@bank-secure.com,Phishing,61.0,2026-04-14 23:35:59.479942
+http://login@bank-secure.com,Phishing,61.0,2026-04-15 12:24:06.981976
+ahsanhaji@gmail.com,Safe,69.0,2026-05-03 00:42:21.461780
+http://login@bank-secure.com,Phishing,54.0,2026-05-03 00:42:45.939233
+ahsanhaji786@gmail.com,Safe,68.0,2026-05-03 18:08:56.096717
+http://login@bank-secure.com,Error,0,"API says: 404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",2026-05-11 12:05:01
+http://login@bank-secure.com,Error,0,"API says: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 29.284233867s. [links {
+  description: ""Learn more about Gemini API quotas""
+  url: ""https://ai.google.dev/gemini-api/docs/rate-limits""
+}
+, violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerDayPerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-2.0-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+}
+violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_requests""
+  quota_id: ""GenerateRequestsPerMinutePerProjectPerModel-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-2.0-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+}
+violations {
+  quota_metric: ""generativelanguage.googleapis.com/generate_content_free_tier_input_token_count""
+  quota_id: ""GenerateContentInputTokensPerModelPerMinute-FreeTier""
+  quota_dimensions {
+    key: ""model""
+    value: ""gemini-2.0-flash""
+  }
+  quota_dimensions {
+    key: ""location""
+    value: ""global""
+  }
+}
+, retry_delay {
+  seconds: 29
+}
+]",2026-05-11 12:11:30
+http://login@bank-secure.com,Error,0,"API says: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",2026-05-11 12:12:01
+http://login@bank-secure.com,Error,0,"API says: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",2026-05-11 12:12:19
+http://login@bank-secure.com,Error,0,"API says: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.",2026-05-11 12:13:08
+ahsanhaji@gm333####ai***l.com,Phishing,95,"'ahsanhaji@gm333####ai***l.com' is not a valid email. Special characters like #, *, numbers in domain are red flags.",2026-05-11 13:06:40
+ahsanhaji@gmail.com,Safe,90,'gmail.com' is a well-known trusted email provider.,2026-05-11 13:07:00
+ahsanh392aji@gmail.com,Safe,90,'gmail.com' is a well-known trusted email provider.,2026-05-11 13:07:07
+ahsa##nh392aji@gmail.com,Phishing,95,"'ahsa##nh392aji@gmail.com' is not a valid email. Special characters like #, *, numbers in domain are red flags.",2026-05-11 13:07:13
+ahsanh392aji**@gmail.com,Phishing,95,"'ahsanh392aji**@gmail.com' is not a valid email. Special characters like #, *, numbers in domain are red flags.",2026-05-11 13:07:31
